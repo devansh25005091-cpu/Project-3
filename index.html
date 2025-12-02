@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+    <!DOCTYPE html>
+<html>
+<head>
+<title>AmazeCart</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  body { background-color: #00ffff; font-family: "Courier New", monospace; }
+  h1 { text-align: center; color: red; text-decoration: underline; }
+  .product { border: 3px double blue; background: rgba(188, 27, 188, 0.784); margin: 10px; padding: 10px; }
+  #cart { border: 5px solid black; background: rgb(161, 179, 176); padding: 10px; position:relative; bottom: 0; width: 100%; }
+  button { background: rgb(65, 225, 33); font-size: 20px; cursor: pointer; border: 2px outset; }
+</style>
+</head>
+<body>
+
+<h1>AmazeCart</h1>
+
+<div class="product">
+  <h2>T-Shirt</h2>
+  <p style="font-weight: bold;">A really great cotton T-shirt.</p>
+  <h3>Price: 369 Rupees</h3>
+  <button onclick="addToCart(369, 'T-Shirt')">Add to Cart</button>
+</div>
+
+<div class="product">
+  <h2>Trouser</h2>
+  <p style="font-weight: bold;">Long trousers for winters.</p>
+  <h3>Price: 400 Rupees</h3>
+  <button onclick="addToCart(400, 'Trouser')">Add to Cart</button>
+</div>
+
+<div class="product">
+  <h2>Laptop</h2>
+  <p style="font-weight: bold;">A gaming laptop brand new.</p>
+  <h3>Price: 69000 Rupees</h3>
+  <button onclick="addToCart(69000, 'Laptop')">Add to Cart</button>
+</div>
+
+<div class="product">
+  <h2>HandMade Toy</h2>
+  <p style="font-weight: bold;">Fully handmade horse.</p>
+  <h3>Price: 500 Rupees</h3>
+  <button onclick="addToCart(500, 'Toy')">Add to Cart</button>
+</div>
+
+<div style="height: 100px;"></div> <!-- Space for fixed cart -->
+
+<div id="cart">
+  <h3>Shopping Cart</h3>
+  <p>Items: <span id="itemList">None</span></p>
+  <p>Total: Rupees <span id="totalPrice">0</span></p>
+  <button onclick="checkout()">PAY NOW</button>
+</div>
+
+<script>
+  var total = 0;
+  var items = "";
+
+  function addToCart(price, name) {
+    total = total + price;
+    items = items + name + ", ";
+    document.getElementById("totalPrice").innerHTML = total;
+    document.getElementById("itemList").innerHTML = items;
+  }
+
+  function checkout() {
+    if (total === 0) {
+      alert("You didn't buy anything yet!!!");
+    } else {
+      var address = prompt("What's your adress?");
+      alert("Sending " + items + " to " + address + ".");
+      alert("Pay at delivery")
+      location.reload();
+    }
+  }
+</script>
+
+</body>
+</html>
